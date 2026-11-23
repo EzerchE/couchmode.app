@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Download, Copy, ShieldAlert, FlaskConical } from "lucide-react";
 import { Navbar } from "@/components/landing/Navbar";
 import { Footer } from "@/components/landing/Footer";
@@ -12,11 +12,13 @@ import { SUPPORT_EMAIL } from "@/lib/contact";
 
 export function DownloadSurface({ packet }: { packet: SurfacePacketBase<"download"> }) {
   const content = useLocaleContent();
-  const [preview, setPreview] = useState(false);
+  const [channel, setChannel] = useState<"stable" | "preview" | null>(null);
+  const preview = channel === "preview";
+  const reportedOpen = useRef<string | null>(null);
   const [copyStatus, setCopyStatus] = useState("");
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    setPreview(params.get("channel") === "preview");
+    setChannel(params.get("channel") === "preview" ? "preview" : "stable");
   }, []);
   // The preview view is a shareable link, not a page to index: the canonical stays /download and the
   // preview variant asks crawlers not to index it (restored when the view changes).
@@ -40,13 +42,21 @@ export function DownloadSurface({ packet }: { packet: SurfacePacketBase<"downloa
   if (release && !editorial)
     throw new Error(`Missing release editorial: ${packet.locale}/${release.version}`);
   const open = !!release?.downloadEnabled && !!release.installerUrl;
+  const version = release?.version;
   useEffect(() => {
-    trackEvent("download_page_open", {
-      placement: "download_page",
-      version: release?.version,
-      channel: preview ? "preview" : "stable",
-    });
-  }, [release?.version, preview]);
+    // Wait for the URL channel and retry if analytics is accepted on this page.
+    if (channel === null) return;
+    const key = `${packet.path}:${channel}:${version ?? ""}`;
+    const measureOpen = () => {
+      if (reportedOpen.current === key) return;
+      if (trackEvent("download_page_open", { placement: "download_page", version, channel })) {
+        reportedOpen.current = key;
+      }
+    };
+    measureOpen();
+    window.addEventListener("couchmode:consent-updated", measureOpen);
+    return () => window.removeEventListener("couchmode:consent-updated", measureOpen);
+  }, [channel, packet.path, version]);
   const downloadHref = content.relativeHref("download");
   if (!downloadHref) throw new Error("Missing localized download path");
 
