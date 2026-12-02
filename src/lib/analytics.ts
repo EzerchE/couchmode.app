@@ -1,9 +1,11 @@
 import { hasAnalyticsConsent } from "@/lib/consent";
 import { getCampaignAttribution } from "@/lib/campaign-attribution";
+import type { GuideDownloadAttribution } from "@/lib/guide-download-attribution";
 
 export const analyticsEvents = [
   "page_view",
   "download_page_open",
+  "guide_download_click",
   "download_intent",
   "direct_download_click",
   "microsoft_store_click",
@@ -33,6 +35,9 @@ const allowedProperties = [
   "page_path",
   "page_location",
   "page_title",
+  "guide_id",
+  "guide_locale",
+  "guide_placement",
 ] as const;
 
 type AnalyticsPropertyKey = (typeof allowedProperties)[number];
@@ -124,6 +129,10 @@ export function trackEvent(name: AnalyticsEventName, properties: AnalyticsProper
   window.dataLayer = window.dataLayer ?? [];
   window.dataLayer.push({
     event: name,
+    // GTM's data layer retains previous values unless the next event clears them.
+    guide_id: null,
+    guide_locale: null,
+    guide_placement: null,
     ...sanitized,
   });
   window.dispatchEvent(new CustomEvent("couchmode:analytics", { detail: payload }));
@@ -147,6 +156,7 @@ export function trackDistributionIntent(
   placement: AnalyticsPlacement,
   version: string,
   target: string,
+  guide?: GuideDownloadAttribution,
 ) {
   const attribution = getCampaignAttribution();
   const properties: AnalyticsProperties = {
@@ -156,6 +166,7 @@ export function trackDistributionIntent(
     campaign_id: attribution.campaignId,
     attribution_source: attribution.attributionSource,
     target,
+    ...guide,
   };
 
   trackEvent("download_intent", properties);

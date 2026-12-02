@@ -160,7 +160,7 @@ function GuidePage() {
             ))}
           </div>
           <div className="mt-14">
-            <GuideActions copy={articleCopy.actions} locale={locale} />
+            <GuideActions copy={articleCopy.actions} locale={locale} contentId={guide.packet.contentId} />
           </div>
           <section className="mt-14" aria-labelledby="related-guides">
             <div className="flex items-center justify-between gap-4">

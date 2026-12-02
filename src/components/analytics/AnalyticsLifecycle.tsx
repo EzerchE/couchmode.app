@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { clearCampaignAttribution, captureCampaignAttribution } from "@/lib/campaign-attribution";
 import { hasAnalyticsConsent } from "@/lib/consent";
 import { trackEvent, trackPageView } from "@/lib/analytics";
+import { clearGuideDownloadAttribution } from "@/lib/guide-download-attribution";
 
 export function AnalyticsLifecycle() {
   const location = useLocation();
@@ -11,6 +12,7 @@ export function AnalyticsLifecycle() {
     const measureRoute = () => {
       if (!hasAnalyticsConsent()) {
         clearCampaignAttribution();
+        clearGuideDownloadAttribution();
         return;
       }
 

@@ -8,18 +8,31 @@ import { useLocaleContent } from "@/i18n/content";
 import type { SurfacePacketBase } from "@/i18n/packets";
 import { releaseEditorialFor } from "@/i18n/release-editorial";
 import { trackDistributionIntent, trackEvent } from "@/lib/analytics";
+import { takeGuideDownload, type GuideDownloadAttribution } from "@/lib/guide-download-attribution";
+import { hasAnalyticsConsent } from "@/lib/consent";
 import { SUPPORT_EMAIL } from "@/lib/contact";
 
 export function DownloadSurface({ packet }: { packet: SurfacePacketBase<"download"> }) {
   const content = useLocaleContent();
+  const downloadHref = content.relativeHref("download");
+  if (!downloadHref) throw new Error("Missing localized download path");
   const [channel, setChannel] = useState<"stable" | "preview" | null>(null);
   const preview = channel === "preview";
   const reportedOpen = useRef<string | null>(null);
+  const guide = useRef<{ path: string; attribution?: GuideDownloadAttribution } | null>(null);
   const [copyStatus, setCopyStatus] = useState("");
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    setChannel(params.get("channel") === "preview" ? "preview" : "stable");
-  }, []);
+    const requestedChannel = params.get("channel") === "preview" ? "preview" : "stable";
+    if (guide.current?.path !== downloadHref) {
+      const attribution = takeGuideDownload(packet.locale, downloadHref);
+      guide.current = {
+        path: downloadHref,
+        attribution: requestedChannel === "stable" ? attribution : undefined,
+      };
+    }
+    setChannel(requestedChannel);
+  }, [packet.locale, downloadHref]);
   // The preview view is a shareable link, not a page to index: the canonical stays /download and the
   // preview variant asks crawlers not to index it (restored when the view changes).
   useEffect(() => {
@@ -46,19 +59,26 @@ export function DownloadSurface({ packet }: { packet: SurfacePacketBase<"downloa
   useEffect(() => {
     // Wait for the URL channel and retry if analytics is accepted on this page.
     if (channel === null) return;
-    const key = `${packet.path}:${channel}:${version ?? ""}`;
+    const key = `${downloadHref}:${channel}:${version ?? ""}`;
     const measureOpen = () => {
+      if (!hasAnalyticsConsent()) {
+        if (guide.current) guide.current.attribution = undefined;
+        return;
+      }
       if (reportedOpen.current === key) return;
-      if (trackEvent("download_page_open", { placement: "download_page", version, channel })) {
+      if (trackEvent("download_page_open", {
+        placement: "download_page",
+        version,
+        channel,
+        ...guide.current?.attribution,
+      })) {
         reportedOpen.current = key;
       }
     };
     measureOpen();
     window.addEventListener("couchmode:consent-updated", measureOpen);
     return () => window.removeEventListener("couchmode:consent-updated", measureOpen);
-  }, [channel, packet.path, version]);
-  const downloadHref = content.relativeHref("download");
-  if (!downloadHref) throw new Error("Missing localized download path");
+  }, [channel, downloadHref, version]);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -118,6 +138,7 @@ export function DownloadSurface({ packet }: { packet: SurfacePacketBase<"downloa
                         "download_page",
                         release.version,
                         release.installerUrl!,
+                        guide.current?.attribution,
                       )
                     }
                     className="inline-flex max-w-full items-center justify-center gap-3 rounded-full bg-aurora px-7 py-4 text-center font-semibold text-primary-foreground glow-strong transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background"

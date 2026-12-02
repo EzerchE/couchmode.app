@@ -1,6 +1,12 @@
 import { Download, MessageCircle } from "lucide-react";
 import { REDDIT_URL, trackRedditClick } from "@/lib/community";
-import type { LocaleId } from "@/i18n/config";
+import type { LocaleId, SurfaceId } from "@/i18n/config";
+import { trackEvent } from "@/lib/analytics";
+import {
+  guideDownloadAttribution,
+  measuredGuideId,
+  rememberGuideDownload,
+} from "@/lib/guide-download-attribution";
 import { useLocaleContent } from "@/i18n/content";
 import { type GuideHubPayload } from "@/i18n/packets";
 
@@ -9,9 +15,11 @@ import { type GuideHubPayload } from "@/i18n/packets";
 export function GuideActions({
   copy,
   locale,
+  contentId,
 }: {
   copy: GuideHubPayload["article"]["actions"];
   locale: LocaleId;
+  contentId: SurfaceId;
 }) {
   const { relativeHref } = useLocaleContent();
   const downloadHref = relativeHref("download", "", true);
@@ -25,6 +33,17 @@ export function GuideActions({
       <div className="flex flex-wrap gap-2">
         <a
           href={downloadHref}
+          onClick={(event) => {
+            if (contentId !== measuredGuideId || event.defaultPrevented) return;
+            trackEvent("guide_download_click", {
+              ...guideDownloadAttribution(locale),
+              placement: "guide_actions",
+              target: downloadHref,
+            });
+            if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+              rememberGuideDownload(locale, downloadHref);
+            }
+          }}
           className="inline-flex items-center gap-2 rounded-full bg-aurora px-4 py-2.5 text-sm font-medium text-primary-foreground transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
         >
           <Download className="h-4 w-4" />
