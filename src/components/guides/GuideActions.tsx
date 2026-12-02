@@ -1,4 +1,5 @@
 import { Download, MessageCircle } from "lucide-react";
+import { useRouter } from "@tanstack/react-router";
 import { REDDIT_URL, trackRedditClick } from "@/lib/community";
 import type { LocaleId, SurfaceId } from "@/i18n/config";
 import { trackEvent } from "@/lib/analytics";
@@ -21,6 +22,7 @@ export function GuideActions({
   locale: LocaleId;
   contentId: SurfaceId;
 }) {
+  const router = useRouter();
   const { relativeHref } = useLocaleContent();
   const downloadHref = relativeHref("download", "", true);
   if (!downloadHref) throw new Error(`Missing guide download href for ${locale}`);
@@ -35,13 +37,16 @@ export function GuideActions({
           href={downloadHref}
           onClick={(event) => {
             if (contentId !== measuredGuideId || event.defaultPrevented) return;
-            trackEvent("guide_download_click", {
+            const tracked = trackEvent("guide_download_click", {
               ...guideDownloadAttribution(locale),
               placement: "guide_actions",
               target: downloadHref,
             });
-            if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+            if (tracked && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
               rememberGuideDownload(locale, downloadHref);
+              // Keep the document alive while GA4 sends its queued click.
+              event.preventDefault();
+              router.history.push(downloadHref);
             }
           }}
           className="inline-flex items-center gap-2 rounded-full bg-aurora px-4 py-2.5 text-sm font-medium text-primary-foreground transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
