@@ -9,8 +9,20 @@ the ROG Ally and for living-room PCs.
 
 ## Status
 
-Public beta preparation is in progress. Downloads will be available from the website
-when ready.
+The public beta is available from [couchmode.app/download](https://couchmode.app/download/).
+All current features are free. No account, payment card, trial or paid membership
+is required. Patreon memberships and one-time contributions are optional support,
+not feature unlocks. Supporter preview delivery is in development and is not
+available yet.
+
+The current installer, **0.6.0-rc.16**, is **not Authenticode-signed**. Windows
+SmartScreen may show an Unknown publisher warning, and Smart App Control may block
+unsigned applications. Check the SHA-256 and file size on the official download
+page against your download; a checksum match is not a publisher signature.
+
+CouchMode is a closed-source application. This repository contains only its public
+website; public website code and installer downloads do not expose the application's
+private source code.
 
 ## This repository
 
