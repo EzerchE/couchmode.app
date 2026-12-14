@@ -11,7 +11,7 @@ export function SupportActions({
 }: {
   copy: SupporterCopy;
   source?: ProUpgradeSource;
-  placement?: ProUpgradeSource | "download_page";
+  placement?: ProUpgradeSource | "download_page" | "after_download_click";
 }) {
   const patreon = patreonMembershipUrlFor(source);
   return (
@@ -44,9 +44,11 @@ export function SupportActions({
 export function SupportPanel({
   copy,
   compact = false,
+  afterClick = false,
 }: {
   copy: SupporterCopy;
   compact?: boolean;
+  afterClick?: boolean;
 }) {
   return (
     <section
@@ -67,7 +69,7 @@ export function SupportPanel({
         </h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{copy.description}</p>
         <div className="mt-7">
-          <SupportActions copy={copy} source={compact ? "website" : "pricing"} placement={compact ? "download_page" : "pricing"} />
+          <SupportActions copy={copy} source={compact ? "website" : "pricing"} placement={afterClick ? "after_download_click" : compact ? "download_page" : "pricing"} />
         </div>
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           {copy.oneTime}

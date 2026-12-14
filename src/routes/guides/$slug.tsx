@@ -146,7 +146,7 @@ function GuidePage() {
             ))}
           </div>
           <div className="mt-12 space-y-12">
-            {guide.packet.payload.sections.map((section) => (
+            {guide.packet.payload.sections.map((section, index) => (
               <section key={section.heading}>
                 <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
                   {section.heading}
@@ -156,6 +156,9 @@ function GuidePage() {
                     <GuideParagraph key={paragraph} text={paragraph} />
                   ))}
                 </div>
+                {guide.packet.contentId === "guide-windows-console" && index === 1 && (
+                  <GuideActions inline copy={articleCopy.actions} locale={locale} contentId={guide.packet.contentId} />
+                )}
               </section>
             ))}
           </div>

@@ -166,7 +166,7 @@ function GuideArticleSurface({ packet }: { packet: SurfacePacketBase<"guide-arti
             ))}
           </div>
           <div className="mt-12 space-y-12">
-            {guide.packet.payload.sections.map((section) => (
+            {guide.packet.payload.sections.map((section, index) => (
               <section key={section.heading}>
                 <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
                   {section.heading}
@@ -176,6 +176,10 @@ function GuideArticleSurface({ packet }: { packet: SurfacePacketBase<"guide-arti
                     <GuideParagraph key={paragraph} text={paragraph} />
                   ))}
                 </div>
+                {/* Section two covers controller setup in every console guide. */}
+                {packet.contentId === "guide-windows-console" && index === 1 && (
+                  <GuideActions inline copy={articleCopy.actions} locale={packet.locale} contentId={packet.contentId} />
+                )}
               </section>
             ))}
           </div>

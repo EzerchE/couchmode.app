@@ -11,6 +11,7 @@ import { trackDistributionIntent, trackEvent } from "@/lib/analytics";
 import { takeGuideDownload, type GuideDownloadAttribution } from "@/lib/guide-download-attribution";
 import { hasAnalyticsConsent } from "@/lib/consent";
 import { SUPPORT_EMAIL } from "@/lib/contact";
+import { conversionCopy } from "@/i18n/conversion-copy";
 
 export function DownloadSurface({ packet }: { packet: SurfacePacketBase<"download"> }) {
   const content = useLocaleContent();
@@ -21,6 +22,9 @@ export function DownloadSurface({ packet }: { packet: SurfacePacketBase<"downloa
   const reportedOpen = useRef<string | null>(null);
   const guide = useRef<{ path: string; attribution?: GuideDownloadAttribution } | null>(null);
   const [copyStatus, setCopyStatus] = useState("");
+  const [clickedPath, setClickedPath] = useState<string>();
+  const showThanks = clickedPath === downloadHref && channel === "stable";
+  const message = conversionCopy[packet.locale];
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const requestedChannel = params.get("channel") === "preview" ? "preview" : "stable";
@@ -132,15 +136,16 @@ export function DownloadSurface({ packet }: { packet: SurfacePacketBase<"downloa
                 {open ? (
                   <a
                     href={release.installerUrl!}
-                    onClick={() =>
+                    onClick={() => {
+                      if (!preview) setClickedPath(downloadHref);
                       trackDistributionIntent(
                         "direct",
                         "download_page",
                         release.version,
                         release.installerUrl!,
                         guide.current?.attribution,
-                      )
-                    }
+                      );
+                    }}
                     className="inline-flex max-w-full items-center justify-center gap-3 rounded-full bg-aurora px-7 py-4 text-center font-semibold text-primary-foreground glow-strong transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background"
                   >
                     <Download className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -199,6 +204,13 @@ export function DownloadSurface({ packet }: { packet: SurfacePacketBase<"downloa
                   </p>
                 </aside>
               )}
+              <div aria-live="polite">
+                {showThanks && (
+                  <div className="mt-8">
+                    <SupportPanel compact afterClick copy={{ ...copy.supportCouchMode, heading: message.thanks, description: message.impact }} />
+                  </div>
+                )}
+              </div>
               <dl className="mt-8 grid gap-3 sm:grid-cols-2">
                 {[
                   [copy.facts.platform, copy.facts.platformValue],
@@ -243,9 +255,11 @@ export function DownloadSurface({ packet }: { packet: SurfacePacketBase<"downloa
             </>
           )}
         </div>
-        <div className="mt-8">
-          <SupportPanel copy={copy.supportCouchMode} compact />
-        </div>
+        {!showThanks && (
+          <div className="mt-8">
+            <SupportPanel copy={copy.supportCouchMode} compact />
+          </div>
+        )}
         <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
           {copy.support.beforeEmail}
           <a className="text-primary underline underline-offset-4" href={`mailto:${SUPPORT_EMAIL}`}>
