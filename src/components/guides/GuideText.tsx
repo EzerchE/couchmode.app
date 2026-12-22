@@ -3,6 +3,35 @@ import type { SurfaceId } from "@/i18n/config";
 import { useLocaleContent } from "@/i18n/content";
 
 export function GuideParagraph({ text }: { text: string }) {
+  if (text.startsWith("1. ")) {
+    return (
+      <ol className="list-decimal space-y-3 pl-6 marker:font-semibold marker:text-primary">
+        {text.split("\n").map((line) => (
+          <li key={line}><GuideText text={line.replace(/^\d+\. /, "")} /></li>
+        ))}
+      </ol>
+    );
+  }
+  if (text.startsWith("| ")) {
+    const [headers, , ...rows] = text.split("\n").map((line) =>
+      line.slice(1, -1).split("|").map((cell) => cell.trim()),
+    );
+    return (
+      <table className="w-full table-fixed text-left text-sm leading-6 [overflow-wrap:anywhere] sm:text-base">
+        <thead className="bg-white/5 text-foreground">
+          <tr>{headers.map((label) => <th key={label} scope="col" className="p-3 first:w-2/5">{label}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map(([name, use]) => (
+            <tr key={name} className="border-b border-white/10 align-top">
+              <th scope="row" className="p-3 font-medium"><GuideText text={name} /></th>
+              <td className="p-3"><GuideText text={use} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    );
+  }
   return text.startsWith("### ") ? (
     <h3 className="text-lg font-semibold text-foreground">
       <GuideText text={text.slice(4)} />

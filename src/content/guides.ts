@@ -138,7 +138,11 @@ function toParagraphs(source: string) {
   return source
     .trim()
     .split(/\r?\n\s*\r?\n/)
-    .map((paragraph) => paragraph.replace(/\r?\n/g, " ").trim())
+    .map((paragraph) => {
+      // Retain row boundaries only for ordered lists and comparison tables.
+      const block = paragraph.trim();
+      return /^(1\. |\| )/.test(block) ? block.replace(/\r\n/g, "\n") : block.replace(/\r?\n/g, " ");
+    })
     .filter(Boolean);
 }
 

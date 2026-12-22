@@ -72,7 +72,20 @@ try {
       const editorialBody = article.split(/<section\b[^>]*aria-labelledby="related-guides"/)[0];
       assert.deepEqual(headingText("h3", editorialBody), paragraphs.filter((text) => text.startsWith("### ")).map((text) => plainText(text.slice(4))), `${id} semantic FAQ headings`);
       assert.ok(!article.replace(/<[^>]+>/g, "").includes("### "), `${id} exposed Markdown heading marker`);
-      for (const paragraph of paragraphs) {
+      if (packet.contentId === "guide-windows-console") {
+        const setup = source.sections[0].paragraphs;
+        assert.match(setup[0], /^1\. .+\n2\. .+\n3\. .+\n4\. .+\n5\. .+$/);
+        assert.match(setup[2], /^\| .+ \| .+ \|\n\| --- \| --- \|(?:\n\| [^|]+ \| [^|]+ \|){3}$/);
+        assert.equal(editorialBody.match(/<li>/g)?.length, 5);
+        assert.equal(editorialBody.match(/<th scope="row"/g)?.length, 3);
+        assert.equal(editorialBody.match(/<th scope="col"/g)?.length, 2);
+      }
+      for (const paragraph of paragraphs.flatMap((block) => {
+        if (block.startsWith("1. ")) return block.split("\n").map(line => line.replace(/^\d+\. /, ""));
+        if (block.startsWith("| ")) return block.split("\n").filter((_, i) => i !== 1)
+          .flatMap(row => row.slice(1, -1).split("|").map(cell => cell.trim()));
+        return [block];
+      })) {
         const plain = plainText(paragraph.startsWith("### ") ? paragraph.slice(4) : paragraph);
         const renderedPlain = article.replace(/<[^>]+>/g, "");
         assert.ok(renderedPlain.includes(plain), `${id}/${packet.contentId} missing body text`);

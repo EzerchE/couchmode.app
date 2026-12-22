@@ -1,5 +1,5 @@
 {
-  "sourceRevision": "9c72e0f45043e53ce1cdd7098fd4150a59d1cd083d164ef88f799fbca2dcf085",
+  "sourceRevision": "42b6bdc7c18483b35c34fcf967337e8d81c9808069a5a5967d876cb48999cc79",
   "requiredSurfaces": [
     {
       "id": "home",
@@ -173,7 +173,7 @@
   "contentPackets": [
     {
       "locale": "en",
-      "sourceRevision": "9c72e0f45043e53ce1cdd7098fd4150a59d1cd083d164ef88f799fbca2dcf085",
+      "sourceRevision": "42b6bdc7c18483b35c34fcf967337e8d81c9808069a5a5967d876cb48999cc79",
       "surfaces": [
         "home",
         "download",
@@ -196,7 +196,7 @@
     },
     {
       "locale": "de",
-      "sourceRevision": "9c72e0f45043e53ce1cdd7098fd4150a59d1cd083d164ef88f799fbca2dcf085",
+      "sourceRevision": "42b6bdc7c18483b35c34fcf967337e8d81c9808069a5a5967d876cb48999cc79",
       "surfaces": [
         "home",
         "download",
@@ -219,7 +219,7 @@
     },
     {
       "locale": "tr",
-      "sourceRevision": "9c72e0f45043e53ce1cdd7098fd4150a59d1cd083d164ef88f799fbca2dcf085",
+      "sourceRevision": "42b6bdc7c18483b35c34fcf967337e8d81c9808069a5a5967d876cb48999cc79",
       "surfaces": [
         "home",
         "download",
@@ -242,7 +242,7 @@
     },
     {
       "locale": "fr",
-      "sourceRevision": "9c72e0f45043e53ce1cdd7098fd4150a59d1cd083d164ef88f799fbca2dcf085",
+      "sourceRevision": "42b6bdc7c18483b35c34fcf967337e8d81c9808069a5a5967d876cb48999cc79",
       "surfaces": [
         "home",
         "download",
@@ -265,7 +265,7 @@
     },
     {
       "locale": "es",
-      "sourceRevision": "9c72e0f45043e53ce1cdd7098fd4150a59d1cd083d164ef88f799fbca2dcf085",
+      "sourceRevision": "42b6bdc7c18483b35c34fcf967337e8d81c9808069a5a5967d876cb48999cc79",
       "surfaces": [
         "home",
         "download",
@@ -288,7 +288,7 @@
     },
     {
       "locale": "it",
-      "sourceRevision": "9c72e0f45043e53ce1cdd7098fd4150a59d1cd083d164ef88f799fbca2dcf085",
+      "sourceRevision": "42b6bdc7c18483b35c34fcf967337e8d81c9808069a5a5967d876cb48999cc79",
       "surfaces": [
         "home",
         "download",
@@ -311,7 +311,7 @@
     },
     {
       "locale": "pt-BR",
-      "sourceRevision": "9c72e0f45043e53ce1cdd7098fd4150a59d1cd083d164ef88f799fbca2dcf085",
+      "sourceRevision": "42b6bdc7c18483b35c34fcf967337e8d81c9808069a5a5967d876cb48999cc79",
       "surfaces": [
         "home",
         "download",
@@ -334,7 +334,7 @@
     },
     {
       "locale": "pl",
-      "sourceRevision": "9c72e0f45043e53ce1cdd7098fd4150a59d1cd083d164ef88f799fbca2dcf085",
+      "sourceRevision": "42b6bdc7c18483b35c34fcf967337e8d81c9808069a5a5967d876cb48999cc79",
       "surfaces": [
         "home",
         "download",
@@ -357,7 +357,7 @@
     },
     {
       "locale": "ja",
-      "sourceRevision": "9c72e0f45043e53ce1cdd7098fd4150a59d1cd083d164ef88f799fbca2dcf085",
+      "sourceRevision": "42b6bdc7c18483b35c34fcf967337e8d81c9808069a5a5967d876cb48999cc79",
       "surfaces": [
         "home",
         "download",
@@ -380,7 +380,7 @@
     },
     {
       "locale": "ko",
-      "sourceRevision": "9c72e0f45043e53ce1cdd7098fd4150a59d1cd083d164ef88f799fbca2dcf085",
+      "sourceRevision": "42b6bdc7c18483b35c34fcf967337e8d81c9808069a5a5967d876cb48999cc79",
       "surfaces": [
         "home",
         "download",
