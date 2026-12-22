@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { latestRelease } from "@/data/releases";
+import { MICROSOFT_STORE_VERSION } from "@/lib/channels";
 import { RedditIcon } from "@/components/RedditIcon";
 import { trackDistributionIntent, trackEvent } from "@/lib/analytics";
 import { useMicrosoftStoreUrl } from "@/lib/campaign-attribution";
@@ -80,7 +80,7 @@ export function SearchIntentFAQ({ copy }: { copy: HomePayload["faq"] }) {
                         trackDistributionIntent(
                           "microsoft_store",
                           "faq",
-                          latestRelease.version,
+                          MICROSOFT_STORE_VERSION,
                           microsoftStoreUrl,
                         )
                       }

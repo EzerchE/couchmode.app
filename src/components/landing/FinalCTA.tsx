@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Download, Sparkles } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { MicrosoftStoreLink } from "@/components/MicrosoftStoreLink";
 import { latestRelease } from "@/data/releases";
 import type { LocaleId } from "@/i18n/config";
 import { useLocaleContent } from "@/i18n/content";
@@ -52,7 +53,7 @@ export function FinalCTA({ copy, locale }: { copy: HomePayload["finalCta"]; loca
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">{copy.description}</p>
 
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href={downloadHref}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-aurora text-primary-foreground px-6 py-3.5 text-sm font-medium glow-violet hover:brightness-110 transition"
@@ -60,6 +61,7 @@ export function FinalCTA({ copy, locale }: { copy: HomePayload["finalCta"]; loca
                 <Download className="h-4 w-4" />
                 {copy.downloadLabel}
               </a>
+              <MicrosoftStoreLink placement="final_cta" />
               <a
                 href={changelogHref}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-medium hover:bg-white/[0.08] transition"

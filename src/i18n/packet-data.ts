@@ -459,6 +459,7 @@ const englishHomePacket: SurfacePacketBase<"home"> = {
         },
         {
           question: "I installed CouchMode from Microsoft Store. What now?",
+          linkLabel: "Microsoft Store",
           answer:
             "The Microsoft Store currently offers an earlier version of CouchMode. When a newer version is available, CouchMode tells you and links to the official download page. Install it over your current version; your settings are kept.",
         },

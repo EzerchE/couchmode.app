@@ -268,6 +268,7 @@ export const koreanHomePacket: SurfacePacketBase<"home"> = {
         },
         {
           question: "Microsoft Store에서 설치했다면 어떻게 하나요?",
+          linkLabel: "Microsoft Store",
           answer:
             "Microsoft Store에서는 현재 이전 버전의 CouchMode를 제공하고 있습니다. 새 버전이 있으면 CouchMode가 알려 주고 공식 다운로드 페이지 링크를 제공합니다. 현재 버전 위에 설치하면 설정은 유지됩니다.",
         },

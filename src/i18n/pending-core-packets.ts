@@ -315,6 +315,7 @@ export const germanHomePacket: SurfacePacketBase<"home"> = {
         },
         {
           question: "Ich habe CouchMode aus dem Microsoft Store installiert. Was nun?",
+          linkLabel: "Microsoft Store",
           answer:
             "Im Microsoft Store wird derzeit eine ältere Version von CouchMode angeboten. Sobald eine neuere Version verfügbar ist, informiert dich CouchMode und verlinkt die offizielle Downloadseite. Installiere sie über deine bisherige Version. Deine Einstellungen bleiben erhalten.",
         },
@@ -846,6 +847,7 @@ export const turkishHomePacket: SurfacePacketBase<"home"> = {
         },
         {
           question: "CouchMode'u Microsoft Store'dan yükledim. Ne yapmalıyım?",
+          linkLabel: "Microsoft Store",
           answer:
             "Microsoft Store şu anda CouchMode'un daha eski bir sürümünü sunuyor. Daha yeni bir sürüm olduğunda CouchMode sizi bilgilendirir ve resmi indirme sayfasının bağlantısını verir. Yeni sürümü mevcut sürümün üzerine kurun; ayarlarınız korunur.",
         },

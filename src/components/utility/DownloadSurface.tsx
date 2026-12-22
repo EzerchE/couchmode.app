@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Download, Copy, ShieldAlert, FlaskConical } from "lucide-react";
 import { Navbar } from "@/components/landing/Navbar";
+import { MicrosoftStoreLink } from "@/components/MicrosoftStoreLink";
 import { Footer } from "@/components/landing/Footer";
 import { SupportPanel } from "@/components/checkout/SupportActions";
 import { stableRelease, releaseCandidate, previewRelease } from "@/data/releases";
@@ -70,12 +71,14 @@ export function DownloadSurface({ packet }: { packet: SurfacePacketBase<"downloa
         return;
       }
       if (reportedOpen.current === key) return;
-      if (trackEvent("download_page_open", {
-        placement: "download_page",
-        version,
-        channel,
-        ...guide.current?.attribution,
-      })) {
+      if (
+        trackEvent("download_page_open", {
+          placement: "download_page",
+          version,
+          channel,
+          ...guide.current?.attribution,
+        })
+      ) {
         reportedOpen.current = key;
       }
     };
@@ -115,7 +118,10 @@ export function DownloadSurface({ packet }: { packet: SurfacePacketBase<"downloa
                   data-testid="preview-early-build"
                 >
                   <p className="flex items-start gap-2 text-sm leading-relaxed">
-                    <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                    <FlaskConical
+                      className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                      aria-hidden="true"
+                    />
                     <span>{notice.earlyBuild}</span>
                   </p>
                   <a
@@ -133,33 +139,36 @@ export function DownloadSurface({ packet }: { packet: SurfacePacketBase<"downloa
                     <p className="mb-4 text-sm text-muted-foreground">{notice.noPreview}</p>
                   </noscript>
                 )}
-                {open ? (
-                  <a
-                    href={release.installerUrl!}
-                    onClick={() => {
-                      if (!preview) setClickedPath(downloadHref);
-                      trackDistributionIntent(
-                        "direct",
-                        "download_page",
-                        release.version,
-                        release.installerUrl!,
-                        guide.current?.attribution,
-                      );
-                    }}
-                    className="inline-flex max-w-full items-center justify-center gap-3 rounded-full bg-aurora px-7 py-4 text-center font-semibold text-primary-foreground glow-strong transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background"
-                  >
-                    <Download className="h-5 w-5 shrink-0" aria-hidden="true" />
-                    {copy.directDownload.label} · {release.version}
-                  </a>
-                ) : (
-                  <button
-                    disabled
-                    className="inline-flex max-w-full items-center gap-3 rounded-full border border-primary/40 bg-primary/10 px-7 py-4 text-left font-semibold text-foreground/80"
-                  >
-                    <Download aria-hidden="true" className="h-5 w-5 shrink-0" />
-                    {notice.unavailable} · {release.version}
-                  </button>
-                )}
+                <div className="flex flex-wrap gap-3">
+                  {open ? (
+                    <a
+                      href={release.installerUrl!}
+                      onClick={() => {
+                        if (!preview) setClickedPath(downloadHref);
+                        trackDistributionIntent(
+                          "direct",
+                          "download_page",
+                          release.version,
+                          release.installerUrl!,
+                          guide.current?.attribution,
+                        );
+                      }}
+                      className="inline-flex max-w-full items-center justify-center gap-3 rounded-full bg-aurora px-7 py-4 text-center font-semibold text-primary-foreground glow-strong transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+                    >
+                      <Download className="h-5 w-5 shrink-0" aria-hidden="true" />
+                      {copy.directDownload.label} · {release.version}
+                    </a>
+                  ) : (
+                    <button
+                      disabled
+                      className="inline-flex max-w-full items-center gap-3 rounded-full border border-primary/40 bg-primary/10 px-7 py-4 text-left font-semibold text-foreground/80"
+                    >
+                      <Download aria-hidden="true" className="h-5 w-5 shrink-0" />
+                      {notice.unavailable} · {release.version}
+                    </button>
+                  )}
+                  {!preview && <MicrosoftStoreLink placement="download_page" />}
+                </div>
               </div>
               <div className="mt-6 rounded-2xl border border-white/10 bg-background/50 p-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -207,7 +216,15 @@ export function DownloadSurface({ packet }: { packet: SurfacePacketBase<"downloa
               <div aria-live="polite">
                 {showThanks && (
                   <div className="mt-8">
-                    <SupportPanel compact afterClick copy={{ ...copy.supportCouchMode, heading: message.thanks, description: message.impact }} />
+                    <SupportPanel
+                      compact
+                      afterClick
+                      copy={{
+                        ...copy.supportCouchMode,
+                        heading: message.thanks,
+                        description: message.impact,
+                      }}
+                    />
                   </div>
                 )}
               </div>

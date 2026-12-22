@@ -1,9 +1,8 @@
 import { motion } from "framer-motion";
 import { Download, Sparkles } from "lucide-react";
 
-import { trackDistributionIntent } from "@/lib/analytics";
+import { MicrosoftStoreLink } from "@/components/MicrosoftStoreLink";
 import { HeroShowcase } from "@/components/landing/HeroShowcase";
-import { latestRelease } from "@/data/releases";
 import type { LocaleId } from "@/i18n/config";
 import { useLocaleContent } from "@/i18n/content";
 import { type HomePayload } from "@/i18n/packets";
@@ -16,7 +15,7 @@ export function Hero({ copy, locale }: { copy: HomePayload["hero"]; locale: Loca
 
   return (
     <section
-      className="relative overflow-x-hidden pt-32 pb-24 sm:pt-40 sm:pb-28"
+      className="relative overflow-x-hidden pt-28 pb-24 sm:pt-40 sm:pb-28"
       aria-labelledby="hero-heading"
     >
       <div className="hero-top-veil" />
@@ -34,24 +33,24 @@ export function Hero({ copy, locale }: { copy: HomePayload["hero"]; locale: Loca
         >
           <p className="hero-text-shadow text-sm font-medium text-aurora">{copy.eyebrow}</p>
 
-          <div className="mt-4 inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs text-foreground/85 shadow-xl shadow-background/20">
+          <div className="mt-2 sm:mt-4 inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs text-foreground/85 shadow-xl shadow-background/20">
             <span className="h-1.5 w-1.5 rounded-full bg-aurora" />
             {copy.badge}
           </div>
 
           <h1
             id="hero-heading"
-            className="hero-text-shadow mt-5 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
+            className="hero-text-shadow mt-3 sm:mt-5 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
           >
             {copy.headingBefore}{" "}
             <span className="text-aurora hero-aurora-text">{copy.headingAccent}</span>
           </h1>
 
-          <p className="hero-text-shadow mx-auto mt-6 max-w-xl text-base leading-relaxed text-foreground/78 sm:text-lg">
+          <p className="hero-text-shadow mx-auto mt-3 sm:mt-6 max-w-xl text-base leading-6 text-foreground/78 sm:text-lg sm:leading-relaxed">
             {copy.description}
           </p>
 
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
+          <div className="mt-4 sm:mt-9 flex flex-wrap justify-center gap-3">
             <a
               href={downloadHref}
               className="inline-flex items-center gap-2 rounded-full bg-aurora px-6 py-3 text-sm font-medium text-primary-foreground glow-violet transition hover:brightness-110"
@@ -59,6 +58,7 @@ export function Hero({ copy, locale }: { copy: HomePayload["hero"]; locale: Loca
               <Download className="h-4 w-4" />
               {copy.downloadLabel}
             </a>
+            <MicrosoftStoreLink placement="hero" />
             <a
               href={pricingHref}
               className="inline-flex items-center gap-2 rounded-full glass px-6 py-3 text-sm font-medium text-foreground transition hover:bg-white/[0.08]"

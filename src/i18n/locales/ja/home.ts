@@ -272,6 +272,7 @@ export const japaneseHomePacket: SurfacePacketBase<"home"> = {
         },
         {
           question: "Microsoft Storeからインストールした場合はどうすればよいですか？",
+          linkLabel: "Microsoft Store",
           answer:
             "Microsoft Storeでは現在、以前のバージョンのCouchModeを提供しています。新しいバージョンが公開されると、CouchModeがお知らせし、公式ダウンロードページへのリンクを表示します。現在のバージョンに上書きインストールしてください。設定は引き継がれます。",
         },

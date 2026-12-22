@@ -4,6 +4,7 @@ export type InstallationCopy = {
   unsigned: string;
   smartAppControl: string;
   official: string;
+  storeEdition: string;
   unsignedLabel: string;
   copyHash: string;
   copied: string;
@@ -27,8 +28,9 @@ export const installationCopy: Record<LocaleId, InstallationCopy> = {
       "CouchMode is currently distributed without a code-signing certificate. Windows SmartScreen may show an ‘Unknown publisher’ warning. Choose More info and Run anyway to continue.",
     smartAppControl:
       "Smart App Control may also restrict unsigned apps on supported Windows 11 systems.",
+    storeEdition: "Earlier version",
     official:
-      "Only download CouchMode from couchmode.app or the official CouchMode GitHub Releases. Compare the full SHA-256 and file size before running the installer.",
+      "For direct downloads, use only couchmode.app or the official CouchMode GitHub Releases. Compare the full SHA-256 and file size before running the installer.",
     unsignedLabel: "Not signed: verify the SHA-256",
     copyHash: "Copy SHA-256",
     copied: "Copied",
@@ -53,8 +55,9 @@ export const installationCopy: Record<LocaleId, InstallationCopy> = {
       "CouchMode wird derzeit ohne Codesignaturzertifikat angeboten. Windows SmartScreen kann die Warnung „Unbekannter Herausgeber“ anzeigen. Wähle „Weitere Informationen“ und „Trotzdem ausführen“, um fortzufahren.",
     smartAppControl:
       "Smart App Control kann unsignierte Apps auf unterstützten Windows-11-Systemen ebenfalls einschränken.",
+    storeEdition: "Ältere Version",
     official:
-      "Lade CouchMode nur von couchmode.app oder den offiziellen CouchMode-Releases auf GitHub herunter. Vergleiche vor dem Ausführen die vollständige SHA-256-Prüfsumme und die Dateigröße.",
+      "Für den direkten Download nutze nur couchmode.app oder die offiziellen CouchMode-Releases auf GitHub. Vergleiche vor dem Ausführen die vollständige SHA-256-Prüfsumme und die Dateigröße.",
     unsignedLabel: "Nicht signiert: SHA-256 prüfen",
     copyHash: "SHA-256 kopieren",
     copied: "Kopiert",
@@ -79,8 +82,9 @@ export const installationCopy: Record<LocaleId, InstallationCopy> = {
       "CouchMode şu anda kod imzalama sertifikası olmadan dağıtılıyor. Windows SmartScreen, ‘Bilinmeyen yayımcı’ uyarısı gösterebilir. Devam etmek için ‘Ek bilgi’ ve ardından ‘Yine de çalıştır’ seçeneğini kullanın.",
     smartAppControl:
       "Akıllı Uygulama Denetimi de desteklenen Windows 11 sistemlerinde imzasız uygulamaları kısıtlayabilir.",
+    storeEdition: "Önceki sürüm",
     official:
-      "CouchMode'u yalnızca couchmode.app veya resmi CouchMode GitHub Releases sayfasından indirin. Kurulum dosyasını çalıştırmadan önce SHA-256 değerinin tamamını ve dosya boyutunu karşılaştırın.",
+      "Doğrudan indirme için yalnızca couchmode.app veya resmi CouchMode GitHub Releases sayfasını kullanın. Kurulum dosyasını çalıştırmadan önce SHA-256 değerinin tamamını ve dosya boyutunu karşılaştırın.",
     unsignedLabel: "İmzasız: SHA-256 değerini doğrulayın",
     copyHash: "SHA-256 değerini kopyala",
     copied: "Kopyalandı",
@@ -105,8 +109,9 @@ export const installationCopy: Record<LocaleId, InstallationCopy> = {
       "CouchMode est actuellement distribué sans certificat de signature de code. Windows SmartScreen peut afficher un avertissement « Éditeur inconnu ». Choisissez « Informations complémentaires », puis « Exécuter quand même » pour continuer.",
     smartAppControl:
       "Smart App Control peut aussi restreindre les applications non signées sur les systèmes Windows 11 compatibles.",
+    storeEdition: "Version antérieure",
     official:
-      "Téléchargez CouchMode uniquement sur couchmode.app ou depuis les versions officielles de CouchMode sur GitHub. Comparez la somme SHA-256 complète et la taille du fichier avant de lancer l'installation.",
+      "Pour télécharger directement le fichier, utilisez uniquement couchmode.app ou les versions officielles de CouchMode sur GitHub. Comparez la somme SHA-256 complète et la taille du fichier avant de lancer l'installation.",
     unsignedLabel: "Non signé : vérifiez la somme SHA-256",
     copyHash: "Copier la somme SHA-256",
     copied: "Copiée",
@@ -131,8 +136,9 @@ export const installationCopy: Record<LocaleId, InstallationCopy> = {
       "CouchMode se distribuye actualmente sin certificado de firma de código. Windows SmartScreen puede mostrar un aviso de «Editor desconocido». Elige «Más información» y «Ejecutar de todas formas» para continuar.",
     smartAppControl:
       "Smart App Control también puede restringir las aplicaciones sin firma en sistemas Windows 11 compatibles.",
+    storeEdition: "Versión anterior",
     official:
-      "Descarga CouchMode solo desde couchmode.app o desde las versiones oficiales de CouchMode en GitHub. Compara el SHA-256 completo y el tamaño del archivo antes de ejecutar el instalador.",
+      "Para la descarga directa, usa solo couchmode.app o las versiones oficiales de CouchMode en GitHub. Compara el SHA-256 completo y el tamaño del archivo antes de ejecutar el instalador.",
     unsignedLabel: "Sin firma: verifica el SHA-256",
     copyHash: "Copiar SHA-256",
     copied: "Copiado",
@@ -157,8 +163,9 @@ export const installationCopy: Record<LocaleId, InstallationCopy> = {
       "CouchMode viene attualmente distribuito senza un certificato di firma del codice. Windows SmartScreen potrebbe mostrare un avviso «Autore sconosciuto». Scegli «Ulteriori informazioni» e «Esegui comunque» per continuare.",
     smartAppControl:
       "Smart App Control potrebbe inoltre limitare le app non firmate sui sistemi Windows 11 supportati.",
+    storeEdition: "Versione precedente",
     official:
-      "Scarica CouchMode solo da couchmode.app o dalle release ufficiali di CouchMode su GitHub. Confronta l'intero SHA-256 e la dimensione del file prima di eseguire il programma di installazione.",
+      "Per il download diretto usa solo couchmode.app o le release ufficiali di CouchMode su GitHub. Confronta l'intero SHA-256 e la dimensione del file prima di eseguire il programma di installazione.",
     unsignedLabel: "Non firmato: verifica lo SHA-256",
     copyHash: "Copia SHA-256",
     copied: "Copiato",
@@ -183,8 +190,9 @@ export const installationCopy: Record<LocaleId, InstallationCopy> = {
       "O CouchMode é distribuído atualmente sem certificado de assinatura de código. O Windows SmartScreen pode exibir um aviso de ‘Editor desconhecido’. Selecione ‘Mais informações’ e ‘Executar assim mesmo’ para continuar.",
     smartAppControl:
       "O Controle Inteligente de Aplicativos também pode restringir aplicativos não assinados em sistemas Windows 11 compatíveis.",
+    storeEdition: "Versão anterior",
     official:
-      "Baixe o CouchMode apenas em couchmode.app ou nas versões oficiais do CouchMode no GitHub. Compare o SHA-256 completo e o tamanho do arquivo antes de executar o instalador.",
+      "Para baixar o instalador diretamente, use apenas couchmode.app ou as versões oficiais do CouchMode no GitHub. Compare o SHA-256 completo e o tamanho do arquivo antes de executar o instalador.",
     unsignedLabel: "Sem assinatura: confira o SHA-256",
     copyHash: "Copiar SHA-256",
     copied: "Copiado",
@@ -209,8 +217,9 @@ export const installationCopy: Record<LocaleId, InstallationCopy> = {
       "CouchMode jest obecnie udostępniany bez certyfikatu podpisywania kodu. Windows SmartScreen może wyświetlić ostrzeżenie „Nieznany wydawca”. Wybierz „Więcej informacji”, a następnie „Uruchom mimo to”, aby kontynuować.",
     smartAppControl:
       "Inteligentna kontrola aplikacji może również ograniczać niepodpisane aplikacje w obsługiwanych systemach Windows 11.",
+    storeEdition: "Starsza wersja",
     official:
-      "Pobieraj CouchMode wyłącznie z couchmode.app lub z oficjalnych wydań CouchMode na GitHub. Przed uruchomieniem instalatora porównaj pełną sumę SHA-256 i rozmiar pliku.",
+      "Instalator pobieraj bezpośrednio tylko z couchmode.app lub z oficjalnych wydań CouchMode na GitHub. Przed uruchomieniem instalatora porównaj pełną sumę SHA-256 i rozmiar pliku.",
     unsignedLabel: "Bez podpisu: sprawdź SHA-256",
     copyHash: "Kopiuj SHA-256",
     copied: "Skopiowano",
@@ -235,8 +244,9 @@ export const installationCopy: Record<LocaleId, InstallationCopy> = {
       "CouchModeは現在、コード署名証明書なしで配布しています。Windows SmartScreenに「不明な発行元」という警告が表示される場合があります。続行するには「詳細情報」を選び、「実行」を選択してください。",
     smartAppControl:
       "対応するWindows 11では、スマート アプリ コントロールが署名のないアプリを制限する場合もあります。",
+    storeEdition: "旧バージョン",
     official:
-      "CouchModeはcouchmode.appまたはCouchMode公式のGitHub Releasesからのみダウンロードしてください。インストーラーを実行する前に、SHA-256の全桁とファイルサイズを照合してください。",
+      "インストーラーを直接ダウンロードする場合は、couchmode.appまたはCouchMode公式のGitHub Releasesのみをご利用ください。インストーラーを実行する前に、SHA-256の全桁とファイルサイズを照合してください。",
     unsignedLabel: "署名なし：SHA-256を確認してください",
     copyHash: "SHA-256をコピー",
     copied: "コピーしました",
@@ -261,8 +271,9 @@ export const installationCopy: Record<LocaleId, InstallationCopy> = {
       "CouchMode는 현재 코드 서명 인증서 없이 배포됩니다. Windows SmartScreen에 ‘알 수 없는 게시자’ 경고가 표시될 수 있습니다. 계속하려면 ‘추가 정보’를 선택한 뒤 ‘실행’을 누르세요.",
     smartAppControl:
       "지원되는 Windows 11 시스템에서는 Smart App Control이 서명되지 않은 앱을 제한할 수도 있습니다.",
+    storeEdition: "이전 버전",
     official:
-      "CouchMode는 couchmode.app 또는 공식 CouchMode GitHub Releases에서만 다운로드하세요. 설치 파일을 실행하기 전에 SHA-256 전체 값과 파일 크기를 비교하세요.",
+      "설치 파일을 직접 다운로드할 때는 couchmode.app 또는 공식 CouchMode GitHub Releases만 이용하세요. 설치 파일을 실행하기 전에 SHA-256 전체 값과 파일 크기를 비교하세요.",
     unsignedLabel: "서명 없음: SHA-256을 확인하세요",
     copyHash: "SHA-256 복사",
     copied: "복사됨",

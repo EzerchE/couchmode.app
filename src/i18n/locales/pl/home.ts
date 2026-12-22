@@ -275,6 +275,7 @@ export const polishHomePacket: SurfacePacketBase<"home"> = {
         },
         {
           question: "Mam CouchMode z Microsoft Store. Co dalej?",
+          linkLabel: "Microsoft Store",
           answer:
             "Microsoft Store oferuje obecnie starszą wersję CouchMode. Gdy dostępna jest nowsza wersja, CouchMode powiadomi Cię i poda link do oficjalnej strony pobierania. Zainstaluj ją na obecnej wersji. Ustawienia zostaną zachowane.",
         },
