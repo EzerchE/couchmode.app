@@ -19,7 +19,7 @@ for (const [locale, copy] of Object.entries(supporterCopy)) {
   assert.ok(html.includes("<details"));
   assert.equal(copy.page, supporterCopy[locale as LocaleId].page);
   if (locale !== "en") assert.notEqual(copy.page.developer, supporterCopy.en.page.developer);
-  assert.ok(html.includes("buymeacoffee.com/ezerche"));
+  assert.ok(html.includes("donate.ezerche.com"));
   assert.ok(html.includes("www.patreon.com/cw/CouchMode/membership"));
   assert.ok(!fs.readFileSync(`public/sitemap-${locale.toLowerCase()}.xml`, "utf8").includes(`https://couchmode.app${prefix}${buy.path}<`));
 }
