@@ -46,3 +46,7 @@ bun run build
 
 - Website: <https://couchmode.app>
 - Support: <mailto:support@couchmode.app>
+
+## Support
+
+[Support development](https://donate.ezerche.com). Contributions are voluntary; they do not purchase or unlock features.
