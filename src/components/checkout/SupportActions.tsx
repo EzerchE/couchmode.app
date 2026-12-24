@@ -3,7 +3,7 @@ import type { SupporterCopy } from "@/i18n/supporter-copy";
 import { patreonMembershipUrlFor, type ProUpgradeSource } from "@/lib/patreon";
 import { trackEvent } from "@/lib/analytics";
 
-export const COFFEE_URL = "https://buymeacoffee.com/ezerche";
+export const COFFEE_URL = "https://donate.ezerche.com";
 export function SupportActions({
   copy,
   source = "website",

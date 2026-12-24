@@ -49,7 +49,7 @@ const actions = fs.readFileSync(
   "utf8",
 );
 assert.match(actions, /patreonMembershipUrlFor\(source\)/);
-assert.match(actions, /https:\/\/buymeacoffee.com\/ezerche/);
+assert.match(actions, /https:\/\/donate\.ezerche\.com/);
 
 for (const file of [
   "src/routes/buy.tsx",
